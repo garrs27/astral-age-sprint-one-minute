@@ -1,5 +1,10 @@
-import os, shutil
+"""Hand in the judge sheet: copy keyframes.jpg to the output path and print it."""
+import os
+import shutil
 
-out = os.path.join(os.environ.get('MAKEFUN_OUTPUT_DIR', '/output'), 'entry.png')
-shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keyframes.jpg'), out)
-print(out)
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "keyframes.jpg")
+OUT = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.png")
+
+shutil.copyfile(SRC, OUT)
+print(OUT)
